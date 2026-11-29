@@ -239,6 +239,7 @@ namespace hunav_rviz2_panel
     simulator_combo_ = new QComboBox;
     simulator_combo_->addItem("Gazebo Classic", 1.25);
     simulator_combo_->addItem("Gazebo Fortress", 1.25);
+    simulator_combo_->addItem("Gazebo Harmonic", 1.25);
     simulator_combo_->addItem("Isaac Sim", 0.0);
     simulator_combo_->addItem("Webots", 0.01);
     simulator_combo_->setCurrentIndex(-1);
@@ -636,7 +637,7 @@ namespace hunav_rviz2_panel
     connect(open_button_, &QPushButton::clicked, this, [this]()
             {
               // 1) Ask which simulator we’re editing for
-              QStringList sims = { "Gazebo Classic", "Gazebo Fortress", "Isaac Sim", "Webots" };
+              QStringList sims = { "Gazebo Classic", "Gazebo Fortress", "Gazebo Harmonic", "Isaac Sim", "Webots" };
               QInputDialog dlg(this);
               dlg.setWindowTitle(tr("Select Simulator"));
               dlg.setLabelText(tr("Which simulator are you using?"));
@@ -1516,6 +1517,10 @@ namespace hunav_rviz2_panel
     {
       packageName = "hunav_gazebo_fortress_wrapper";
     }
+    else if (simulatorName == "Gazebo Harmonic")
+    {
+      packageName = "hunav_gazebo_fortress_wrapper";
+    }
     else if (simulatorName == "Isaac Sim")
     {
       packageName = "hunav_isaac_wrapper";
@@ -2345,7 +2350,8 @@ namespace hunav_rviz2_panel
 
     if (currentSim.contains("Gazebo", Qt::CaseInsensitive) ||
         currentSim == "Gazebo Classic" ||
-        currentSim == "Gazebo Fortress")
+        currentSim == "Gazebo Fortress" ||
+        currentSim == "Gazebo Harmonic")
     {
       skin_combobox->addItems({"Elegant man",
                                "Casual man",
@@ -2426,7 +2432,8 @@ namespace hunav_rviz2_panel
 
                                      if (newSim.contains("Gazebo", Qt::CaseInsensitive) ||
                                          newSim == "Gazebo Classic" ||
-                                         newSim == "Gazebo Fortress")
+                                         newSim == "Gazebo Fortress" ||
+                                         newSim == "Gazebo Harmonic")
                                      {
                                        skin_combobox->addItems({"Elegant man",
                                                                 "Casual man",
@@ -3253,6 +3260,10 @@ namespace hunav_rviz2_panel
       packageName = "hunav_gazebo_wrapper";
     }
     else if (simulatorName == "Gazebo Fortress")
+    {
+      packageName = "hunav_gazebo_fortress_wrapper";
+    }
+    else if (simulatorName == "Gazebo Harmonic")
     {
       packageName = "hunav_gazebo_fortress_wrapper";
     }
@@ -4704,6 +4715,10 @@ namespace hunav_rviz2_panel
     {
       packageName = "hunav_gazebo_fortress_wrapper";
     }
+    else if (simulatorName == "Gazebo Harmonic")
+    {
+      packageName = "hunav_gazebo_fortress_wrapper";
+    }
     else if (simulatorName == "Isaac Sim")
     {
       packageName = "hunav_isaac_wrapper";
@@ -4796,6 +4811,10 @@ namespace hunav_rviz2_panel
         packageName = "hunav_gazebo_wrapper";
       }
       else if (simulatorName == "Gazebo Fortress")
+      {
+        packageName = "hunav_gazebo_fortress_wrapper";
+      }
+      else if (simulatorName == "Gazebo Harmonic")
       {
         packageName = "hunav_gazebo_fortress_wrapper";
       }
@@ -5445,6 +5464,10 @@ namespace hunav_rviz2_panel
       {
         packageName = "hunav_gazebo_fortress_wrapper";
       }
+      else if (simulatorName == "Gazebo Harmonic")
+      {
+        packageName = "hunav_gazebo_fortress_wrapper";
+      }
       else if (simulatorName == "Isaac Sim")
       {
         packageName = "hunav_isaac_wrapper";
@@ -5909,6 +5932,10 @@ namespace hunav_rviz2_panel
       packageName = "hunav_gazebo_wrapper";
     }
     else if (simulatorName == "Gazebo Fortress")
+    {
+      packageName = "hunav_gazebo_fortress_wrapper";
+    }
+    else if (simulatorName == "Gazebo Harmonic")
     {
       packageName = "hunav_gazebo_fortress_wrapper";
     }
@@ -6384,7 +6411,7 @@ namespace hunav_rviz2_panel
         beh_gff->setText(QString::number(10.0));
         beh_off->setText(QString::number(2.0));
       }
-      else // Gazebo Classic, Gazebo Fortress, or Webots
+      else // Gazebo Classic, Gazebo Fortress, Gazebo Harmonic, or Webots
       {
         beh_gff->setText(QString::number(2.0));
         beh_off->setText(QString::number(10.0));
@@ -6873,7 +6900,8 @@ namespace hunav_rviz2_panel
     std::string skinName = skin_combobox->currentText().toStdString();
     int skinIndex = skin_combobox->currentIndex();
 
-    if (currentSim == "Gazebo Classic" || currentSim == "Gazebo Fortress")
+    if (currentSim == "Gazebo Classic" || currentSim == "Gazebo Fortress" ||
+        currentSim == "Gazebo Harmonic")
     {
       // Gazebo skin mapping (unchanged)
       if (skinName == "Elegant man")
@@ -6951,7 +6979,8 @@ namespace hunav_rviz2_panel
   {
     QString currentSim = simulator_combo_->currentText();
 
-    if (currentSim == "Gazebo Classic" || currentSim == "Gazebo Fortress")
+    if (currentSim == "Gazebo Classic" || currentSim == "Gazebo Fortress" ||
+        currentSim == "Gazebo Harmonic")
     {
       // Gazebo skin mapping (unchanged)
       if (skin == 0)

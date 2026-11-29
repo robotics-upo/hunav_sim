@@ -16,6 +16,9 @@ match SIMULATOR_VERSION:
     case "Gazebo Fortress":
         ws_name = "hunav_gz_fortress_ws"
         package_name = "hunav_gazebo_fortress_wrapper"
+    case "Gazebo Harmonic":
+        ws_name = "hunav_gz_harmonic_ws"
+        package_name = "hunav_gazebo_fortress_wrapper"
     # Possible implementation for Isaac Sim or Webots
     case _:  # Default case
         ws_name = "hunav_gz_classic_ws"
