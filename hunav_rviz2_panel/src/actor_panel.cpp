@@ -1519,7 +1519,7 @@ namespace hunav_rviz2_panel
     }
     else if (simulatorName == "Gazebo Harmonic")
     {
-      packageName = "hunav_gazebo_fortress_wrapper";
+      packageName = "hunav_gazebo_harmonic_wrapper";
     }
     else if (simulatorName == "Isaac Sim")
     {
@@ -3265,7 +3265,7 @@ namespace hunav_rviz2_panel
     }
     else if (simulatorName == "Gazebo Harmonic")
     {
-      packageName = "hunav_gazebo_fortress_wrapper";
+      packageName = "hunav_gazebo_harmonic_wrapper";
     }
     else if (simulatorName == "Isaac Sim")
     {
@@ -4717,7 +4717,7 @@ namespace hunav_rviz2_panel
     }
     else if (simulatorName == "Gazebo Harmonic")
     {
-      packageName = "hunav_gazebo_fortress_wrapper";
+      packageName = "hunav_gazebo_harmonic_wrapper";
     }
     else if (simulatorName == "Isaac Sim")
     {
@@ -4816,7 +4816,7 @@ namespace hunav_rviz2_panel
       }
       else if (simulatorName == "Gazebo Harmonic")
       {
-        packageName = "hunav_gazebo_fortress_wrapper";
+        packageName = "hunav_gazebo_harmonic_wrapper";
       }
       else if (simulatorName == "Isaac Sim")
       {
@@ -5466,7 +5466,7 @@ namespace hunav_rviz2_panel
       }
       else if (simulatorName == "Gazebo Harmonic")
       {
-        packageName = "hunav_gazebo_fortress_wrapper";
+        packageName = "hunav_gazebo_harmonic_wrapper";
       }
       else if (simulatorName == "Isaac Sim")
       {
@@ -5937,7 +5937,7 @@ namespace hunav_rviz2_panel
     }
     else if (simulatorName == "Gazebo Harmonic")
     {
-      packageName = "hunav_gazebo_fortress_wrapper";
+      packageName = "hunav_gazebo_harmonic_wrapper";
     }
     else if (simulatorName == "Isaac Sim")
     {

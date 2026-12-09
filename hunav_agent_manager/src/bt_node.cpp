@@ -102,7 +102,7 @@ namespace hunav
         package_name = "hunav_gazebo_fortress_wrapper";
       }
       else if(simulator_name_ == "Gazebo Harmonic") {
-        package_name = "hunav_gazebo_fortress_wrapper";
+        package_name = "hunav_gazebo_harmonic_wrapper";
       }
       else if (simulator_name_ == "Isaac Sim") {
         package_name = "hunav_isaac_wrapper";

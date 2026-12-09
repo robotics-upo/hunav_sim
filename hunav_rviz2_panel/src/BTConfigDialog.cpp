@@ -5510,7 +5510,7 @@ QStringList BTConfigDialog::generateBTPathsForScenario(const QString &scenarioNa
     }
     else if (simulator == "Gazebo Harmonic")
     {
-        packageName = "hunav_gazebo_fortress_wrapper";
+        packageName = "hunav_gazebo_harmonic_wrapper";
     }
     else if (simulator == "Isaac Sim")
     {
