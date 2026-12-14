@@ -1,0 +1,156 @@
+# Headless HuNavSim demo scenario (replication add-on, not part of upstream).
+# Same format as the scenario files of the simulator wrappers
+# (e.g. hunav_gazebo_wrapper/scenarios/agents_cafe.yaml, v2.0):
+# global goals referenced by integer id, behavior type given by name.
+# One agent per human reaction described in the paper.
+# Room: x in [-6, 6], y in [-8, 8]; the robot crosses it from (0,-7) to (0,7).
+hunav_loader:
+  ros__parameters:
+    yaml_base_name: demo_agents
+    simulator: Gazebo Classic
+    map: headless_room
+    publish_people: true
+    global_goals:
+      1: {x: -5.0, y: -2.0}
+      2: {x: 5.0, y: -2.0}
+      3: {x: -4.0, y: 2.5}
+      4: {x: 4.0, y: 3.0}
+      5: {x: 0.5, y: -6.5}
+      6: {x: -0.5, y: 4.0}
+      7: {x: 3.5, y: 6.5}
+      8: {x: -2.0, y: -6.0}
+      9: {x: 1.0, y: 6.5}
+      10: {x: -1.0, y: -6.5}
+    agents:
+      - agent1
+      - agent2
+      - agent3
+      - agent4
+      - agent5
+      - agent6
+    agent1:
+      id: 1
+      group_id: -1
+      skin: 0
+      max_vel: 1.2
+      radius: 0.4
+      goal_radius: 0.3
+      cyclic_goals: true
+      init_pose: {x: -5.0, y: -2.0, z: 1.25, h: 0.0}
+      behavior:
+        type: Regular
+        configuration: 0
+        duration: 40.0
+        once: true
+        vel: 1.0
+        dist: 0.0
+        goal_force_factor: 2.0
+        obstacle_force_factor: 10.0
+        social_force_factor: 5.0
+        other_force_factor: 20.0
+      goals: [2, 1]
+    agent2:
+      id: 2
+      group_id: -1
+      skin: 1
+      max_vel: 1.0
+      radius: 0.4
+      goal_radius: 0.3
+      cyclic_goals: true
+      init_pose: {x: -4.0, y: 2.5, z: 1.25, h: 0.0}
+      behavior:
+        type: Surprised
+        configuration: 0
+        duration: 8.0
+        once: true
+        vel: 1.0
+        dist: 3.0
+        goal_force_factor: 2.0
+        obstacle_force_factor: 10.0
+        social_force_factor: 5.0
+        other_force_factor: 20.0
+      goals: [4, 3]
+    agent3:
+      id: 3
+      group_id: -1
+      skin: 2
+      max_vel: 1.0
+      radius: 0.4
+      goal_radius: 0.3
+      cyclic_goals: true
+      init_pose: {x: -0.5, y: 4.0, z: 1.25, h: -1.57}
+      behavior:
+        type: Scared
+        configuration: 0
+        duration: 10.0
+        once: true
+        vel: 1.2
+        dist: 5.0
+        goal_force_factor: 2.0
+        obstacle_force_factor: 10.0
+        social_force_factor: 5.0
+        other_force_factor: 20.0
+      goals: [5, 6]
+    agent4:
+      id: 4
+      group_id: -1
+      skin: 3
+      max_vel: 1.0
+      radius: 0.4
+      goal_radius: 0.3
+      cyclic_goals: true
+      init_pose: {x: 3.5, y: 6.5, z: 1.25, h: -2.0}
+      behavior:
+        type: Curious
+        configuration: 0
+        duration: 10.0
+        once: true
+        vel: 0.8
+        dist: 1.2
+        goal_force_factor: 2.0
+        obstacle_force_factor: 10.0
+        social_force_factor: 5.0
+        other_force_factor: 20.0
+      goals: [8, 7]
+    agent5:
+      id: 5
+      group_id: -1
+      skin: 4
+      max_vel: 1.0
+      radius: 0.4
+      goal_radius: 0.3
+      cyclic_goals: true
+      init_pose: {x: 1.0, y: 6.5, z: 1.25, h: -1.57}
+      behavior:
+        type: Threatening
+        configuration: 0
+        duration: 8.0
+        once: true
+        vel: 1.0
+        dist: 1.4
+        goal_force_factor: 2.0
+        obstacle_force_factor: 10.0
+        social_force_factor: 5.0
+        other_force_factor: 20.0
+      goals: [10, 9]
+    agent6:
+      id: 6
+      group_id: -1
+      skin: 0
+      max_vel: 1.0
+      radius: 0.4
+      goal_radius: 0.3
+      cyclic_goals: true
+      init_pose: {x: 5.0, y: 0.5, z: 1.25, h: 3.14}
+      behavior:
+        type: Impassive
+        configuration: 0
+        duration: 40.0
+        once: true
+        vel: 1.0
+        dist: 0.0
+        goal_force_factor: 2.0
+        obstacle_force_factor: 10.0
+        social_force_factor: 5.0
+        other_force_factor: 20.0
+      goals: [3, 4]

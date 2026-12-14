@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Regular navigation subtree (hunav_agent_manager/behavior_trees/BTRegularNav.xml
+     with the {GOAL_SEQUENCE} placeholder removed, as in hunav_gazebo_wrapper v2.0). -->
+<root BTCPP_format="4">
+  <BehaviorTree ID="RegularNavTree">
+    <Fallback name="RegularNavFallback">
+      <Sequence name="RegularNavigation">
+        <Inverter>
+          <IsGoalReached agent_id="{id}"/>
+        </Inverter>
+        <RegularNav agent_id="{id}" time_step="{dt}"/>
+      </Sequence>
+      <UpdateGoal agent_id="{id}"/>
+    </Fallback>
+  </BehaviorTree>
+</root>

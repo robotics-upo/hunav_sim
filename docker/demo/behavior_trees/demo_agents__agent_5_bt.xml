@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Headless HuNavSim demo (replication add-on). Structure follows the v2.0
+     templates in hunav_agent_manager/behavior_trees and the agent BTs
+     shipped with hunav_gazebo_wrapper (v2.0). -->
+<root main_tree_to_execute="DefaultTree" BTCPP_format="4">
+
+<include path="BTRegularNav.xml" />
+
+<!-- agent 5: Threatening -->
+<BehaviorTree ID="DefaultTree">
+  <Fallback name="MainFallback">
+    <Sequence name="SetGoals">
+      <RunOnce>
+        <SetGoal agent_id="{id}" goal_id="10"/>
+      </RunOnce>
+      <Inverter>
+        <RunOnce>
+          <SetGoal agent_id="{id}" goal_id="9"/>
+        </RunOnce>
+      </Inverter>
+    </Sequence>
+    <Sequence name="ThreatNav">
+      <IsRobotVisible agent_id="{id}" distance="4.0"/>
+      <RunOnce>
+        <BlockRobot agent_id="{id}" time_step="{dt}" front_dist="1.4" duration="8.0"/>
+      </RunOnce>
+    </Sequence>
+    <Sequence name="RegNav">
+      <SetBlackboard output_key="agentid" value="{id}"/>
+      <SetBlackboard output_key="timestep" value="{dt}"/>
+      <SubTree ID="RegularNavTree" id="{agentid}" dt="{timestep}"/>
+    </Sequence>
+  </Fallback>
+</BehaviorTree>
+
+</root>
